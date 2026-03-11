@@ -1,0 +1,25 @@
+from allat import Allat
+
+class Emlos(Allat):
+    def __init__(self, nev_: str, faj_: str, eletkor_: int, elohely_: str, szorzet_szine_: str):
+        super().__init__(nev_, faj_, eletkor_, elohely_, "közepes")
+        self.szorzet_szine = szorzet_szine_
+
+    def __str__(self):
+        return super().__str__()  + f", szőrzete {self.szorzet_szine}"
+    
+
+class Macska(Emlos):
+    def __init__(self, nev_: str, eletkor_: int, elohely_: str, szorzet_szine_: str):
+        super().__init__(nev_, "macska", eletkor_, elohely_, szorzet_szine_)
+
+    def dorombol(self):
+        print(f"{self.nev} dorombol...") 
+    
+
+class Kutya(Emlos):
+    def __init__(self, nev_: str, eletkor_: int, elohely_: str, szorzet_szine_: str):
+        super().__init__(nev_, "kutya", eletkor_, elohely_, szorzet_szine_)
+
+    def ugat(self):
+        print(f"{self.nev} ugat...")
